@@ -40,13 +40,10 @@ This is a simple project — mainly suited to solve my needs. It is mostly
     vim.api.nvim_create_autocmd('FileType', {
       pattern = { 'http', 'rest' },
       callback = function(args)
-        vim.keymap.set('n', '<CR>', function()
-          vim.cmd 'Curlonaut RunRequest'
-        end, { buffer = args.buf, desc = 'Run REST request under cursor' })
-
-        vim.keymap.set('n', '<C-c>', function()
-          vim.cmd 'Curlonaut CancelRequest'
-        end, { buffer = args.buf, desc = 'Cancel running curlonaut request' })
+        vim.keymap.set('n', '<CR>', require('curlonaut').run_request,
+          { buffer = args.buf, desc = 'Run REST request under cursor' })
+        vim.keymap.set('n', '<C-c>', require('curlonaut').cancel_request,
+          { buffer = args.buf, desc = 'Cancel running curlonaut request' })
 
         vim.keymap.set('n', ']r', require('curlonaut').goto_next_request,
           { buffer = args.buf, desc = 'Next REST request' })
@@ -57,6 +54,8 @@ This is a simple project — mainly suited to solve my needs. It is mostly
   end,
 }
 ```
+
+When mapping keys, call the Lua functions directly (e.g. `require('curlonaut').run_request()`) rather than `vim.cmd 'Curlonaut RunRequest'`. Error notifications inside an Ex command make `vim.cmd` raise `E5108`, hiding the message in a Lua error.
 
 ---
 

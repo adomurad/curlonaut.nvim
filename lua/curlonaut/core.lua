@@ -96,7 +96,7 @@ function M.goto_request(bufnr, direction, count)
   count = count or 1
   local requests = collect_requests(bufnr)
   if #requests == 0 then
-    vim.notify('No requests found in buffer', vim.log.levels.WARN)
+    vim.notify('[curlonaut] No requests found in buffer', vim.log.levels.WARN)
     return
   end
 

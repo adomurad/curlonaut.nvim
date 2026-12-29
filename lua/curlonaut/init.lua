@@ -155,7 +155,6 @@ function M.cancel_request()
     notifier.stop('Request cancelled')
     window.set_tab_lines('simple', { '# Request cancelled', '' })
     window.set_tab_lines('full', { '# Request cancelled', '' })
-    vim.notify('[curlonaut] Request cancelled', vim.log.levels.INFO)
   else
     vim.notify('[curlonaut] No active request to cancel', vim.log.levels.WARN)
   end
@@ -291,14 +290,14 @@ end
 local function prepare_request()
   local req = core.get_request_at_cursor()
   if not req then
-    vim.notify('No request found under cursor', vim.log.levels.WARN)
+    vim.notify('[curlonaut] No request found under cursor', vim.log.levels.WARN)
     return nil
   end
 
   local bufnr = vim.api.nvim_get_current_buf()
   local parsed = parser.parse_request(req, bufnr)
   if not parsed then
-    vim.notify('Failed to parse request', vim.log.levels.ERROR)
+    vim.notify('[curlonaut] Failed to parse request', vim.log.levels.ERROR)
     return nil
   end
 

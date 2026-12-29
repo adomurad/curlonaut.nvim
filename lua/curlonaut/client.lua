@@ -236,7 +236,7 @@ M.send = function(url, method, headers, body, form_fields, curl_flags, cookie_ja
 
       if code ~= 0 then
         vim.schedule(function()
-          vim.notify('Request failed with code ' .. code, vim.log.levels.ERROR)
+          vim.notify('[curlonaut] Request failed with code ' .. code, vim.log.levels.ERROR)
         end)
       end
 
